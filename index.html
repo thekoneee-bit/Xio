@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Para Xio 💌</title>
+    <!-- Fuente romántica y legible en móviles -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffdde1 0%, #f9c9e2 50%, #ffb7d2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animación de corazoncitos flotando en el fondo */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.4;
+            animation: floatHeart 10s linear infinite;
+            color: #ff5a7e;
+            user-select: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal de la carta */
+        .letter-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 560px;
+            margin: 20px auto;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tarjeta con efecto papel */
+        .card {
+            background: #fffef7;
+            border-radius: 42px;
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 215, 215, 0.5), inset 0 1px 2px rgba(255,255,240,0.8);
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* Encabezado con cinta decorativa */
+        .card-header {
+            background: #ffb3c6;
+            padding: 28px 20px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header::before {
+            content: "🌸";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            font-size: 32px;
+            filter: drop-shadow(0 3px 3px rgba(0,0,0,0.1));
+            animation: sway 3s infinite ease-in-out;
+        }
+
+        .card-header::after {
+            content: "✨";
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            font-size: 28px;
+            animation: sway 3s infinite ease-in-out reverse;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #a1324b;
+            text-shadow: 2px 2px 8px rgba(255, 200, 200, 0.6);
+            margin-bottom: 6px;
+        }
+
+        .to-name {
+            font-size: 1.25rem;
+            background: #ffeef2;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 100px;
+            color: #bc5a74;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(2px);
+            box-shadow: inset 0 0 2px #ffc0d0, 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Contenido romántico */
+        .card-content {
+            padding: 28px 24px 20px;
+        }
+
+        .greeting {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #c25d79;
+            margin-bottom: 18px;
+            border-left: 4px solid #ff94ae;
+            padding-left: 14px;
+        }
+
+        .letter-text {
+            color: #3b2b2f;
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .letter-text p {
+            margin-bottom: 16px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffe0e8 0%, #ffe0e8 40%, transparent 60%);
+            padding: 0 4px;
+            font-weight: 600;
+            color: #c13b5e;
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-align: center;
+            background: #fff0f3;
+            padding: 18px 10px;
+            margin: 22px 0 12px;
+            border-radius: 60px;
+            color: #ac3f5c;
+            box-shadow: 0 4px 8px rgba(172, 63, 92, 0.1);
+            animation: gentlePulse 2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); background-color: #fff0f3; }
+            50% { transform: scale(1.01); background-color: #ffe6ed; }
+            100% { transform: scale(1); background-color: #fff0f3; }
+        }
+
+        /* Botones interactivos */
+        .buttons-area {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 28px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            min-width: 110px;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: #f77e9e;
+            color: white;
+            border: 1px solid #ffb7c5;
+            text-shadow: 0 1px 0 rgba(0,0,0,0.05);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+            background: #e56384;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-no {
+            background: #e3d4da;
+            color: #8c5a6b;
+            border: 1px solid #f0ced9;
+        }
+
+        .btn-no:active {
+            transform: scale(0.96);
+            background: #d0bec5;
+        }
+
+        /* Mensaje de respuesta */
+        .response-message {
+            text-align: center;
+            margin-top: 22px;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 12px;
+            border-radius: 40px;
+            background: #fff3f0;
+            color: #cd6e8a;
+            transition: all 0.3s;
+            min-height: 70px;
+        }
+
+        /* Pie de carta con detalles */
+        .card-footer {
+            background: #fff0f3;
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #b87b8c;
+            border-top: 1px solid #ffe2ea;
+            font-weight: 500;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Corazón latiente y estrellitas */
+        .heart-icon {
+            display: inline-block;
+            animation: heartbeat 1.2s infinite;
+            font-size: 1.2rem;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Animación extra para cuando dice SÍ */
+        .celebration-pop {
+            animation: bounceHappy 0.4s ease-out;
+        }
+
+        @keyframes bounceHappy {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); background: #ffc0d0; }
+            100% { transform: scale(1); }
+        }
+
+        /* Adaptaciones perfectas para móvil */
+        @media (max-width: 480px) {
+            .card-content {
+                padding: 20px 18px;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .question {
+                font-size: 1.2rem;
+                padding: 14px 8px;
+            }
+            .btn {
+                font-size: 1.2rem;
+                padding: 10px 22px;
+                min-width: 100px;
+            }
+            .greeting {
+                font-size: 1.2rem;
+            }
+            .letter-text {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Clase para ocultar mensaje no deseado */
+        .hidden {
+            display: none;
+        }
+
+        /* Estilo para confeti Canvas (invisible hasta triggered) */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Corazones flotantes de fondo generados dinámicamente -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- Contenedor principal de la carta -->
+<div class="letter-container">
+    <div class="card">
+        <div class="card-header">
+            <div class="title">Mi carta para ti</div>
+            <div class="to-name">✨ Para Xio ✨</div>
+        </div>
+        <div class="card-content">
+            <div class="greeting">Querida Xio, 💖</div>
+            <div class="letter-text">
+                <p>Hoy mis latidos escriben más rápido de lo normal, y es porque al pensarte se me dibuja una sonrisa imposible de ocultar. Desde que entraste en mi vida, cada pequeño mensaje, cada risa compartida y cada momento a tu lado se ha vuelto mi parte favorita del día.</p>
+                <p>Me gustas de una forma que las palabras se quedan cortas. Eres luz, eres chispa, eres ese "algo especial" que hace que todo brille más. <span class="highlight"></span></p>
+                <p>Por eso me armé de valor (y de mucha ternura) para escribirte esta carta digital con corazón animado, porque quiero que sepas lo especial que eres para mí.</p>
+            </div>
+            <div class="question">
+                💘 <span class="heart-icon">❤️</span> Xio, ¿puedo ser tu novio? <span class="heart-icon">❤️</span> 💘
+            </div>
+            <div class="buttons-area">
+                <button class="btn btn-yes" id="btnYes">💕 SÍ 💕</button>
+                <button class="btn btn-no" id="btnNo">🌙 NO 🌙</button>
+            </div>
+            <div id="responseMessage" class="response-message">
+                🌸 Espero tu respuesta... 🌸
+            </div>
+        </div>
+        <div class="card-footer">
+            <span>🌷 Con todo el corazón 🌷</span>
+            
+        </div>
+    </div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+    // Configuración de confeti usando canvas (liviano y vistoso)
+    (function() {
+        const canvas = document.getElementById('confetti-canvas');
+        let animationActive = false;
+        let animationId = null;
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function randomRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        class Confetto {
+            constructor() {
+                this.x = randomRange(0, canvas.width);
+                this.y = canvas.height + randomRange(0, 20);
+                this.size = randomRange(5, 14);
+                this.speedY = randomRange(-8, -2);
+                this.speedX = randomRange(-3, 3);
+                this.color = `hsl(${randomRange(330, 370)}, 70%, 65%)`;
+                this.rotation = randomRange(0, 360);
+                this.rotateSpeed = randomRange(-0.2, 0.2);
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotateSpeed;
+                return this.y < canvas.height + 50 && this.x > -50 && this.x < canvas.width + 50;
+            }
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function startConfetti(seconds = 3) {
+            if (animationActive) return;
+            animationActive = true;
+            particles = [];
+            const count = 160;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Confetto());
+            }
+            const ctx = canvas.getContext('2d');
+            function animate() {
+                if (!animationActive) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let allDead = true;
+                for (let i = 0; i < particles.length; i++) {
+                    const alive = particles[i].update();
+                    particles[i].draw(ctx);
+                    if (alive) allDead = false;
+                }
+                if (allDead) {
+                    cancelAnimationFrame(animationId);
+                    animationActive = false;
+                    return;
+                }
+                animationId = requestAnimationFrame(animate);
+            }
+            animate();
+            setTimeout(() => {
+                if (animationActive) {
+                    cancelAnimationFrame(animationId);
+                    animationActive = false;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }, seconds * 1000);
+        }
+
+        // exportamos función global
+        window.triggerConfetti = startConfetti;
+    })();
+
+    // Generar corazones flotantes en el fondo (dinámicos)
+    function createFloatingHearts() {
+        const container = document.getElementById('floatingHearts');
+        const hearts = ['❤️', '💖', '💗', '💓', '💕', '💞', '🌸', '🌺', '✨'];
+        const numHearts = 24;
+        for (let i = 0; i < numHearts; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            const size = Math.random() * 1.2 + 0.7;
+            heart.style.fontSize = `${size}rem`;
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDuration = `${Math.random() * 8 + 6}s`;
+            heart.style.animationDelay = `${Math.random() * 10}s`;
+            heart.style.opacity = Math.random() * 0.4 + 0.2;
+            container.appendChild(heart);
+        }
+    }
+    createFloatingHearts();
+
+    // Elementos del DOM
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const responseDiv = document.getElementById('responseMessage');
+
+    // Contador de clics en "No" para mensajes progresivos y ternura (sin ser pesado)
+    let noClickCount = 0;
+    let noTimeout = null;
+
+    // Función para mostrar mensaje en área de respuesta con animación
+    function setResponseMessage(text, isSuccess = false, isError = false) {
+        responseDiv.innerHTML = text;
+        responseDiv.classList.remove('celebration-pop');
+        void responseDiv.offsetWidth; // reiniciar animación
+        if (isSuccess) {
+            responseDiv.classList.add('celebration-pop');
+            responseDiv.style.background = "#ffecf0";
+            responseDiv.style.color = "#b34466";
+            responseDiv.style.border = "1px solid #ffb7cc";
+        } else {
+            responseDiv.style.background = "#fff3f0";
+            responseDiv.style.color = "#cd6e8a";
+        }
+        setTimeout(() => {
+            if (responseDiv.classList.contains('celebration-pop')) {
+                responseDiv.classList.remove('celebration-pop');
+            }
+        }, 500);
+    }
+
+    // Evento para cuando dice SÍ ❤️
+    btnYes.addEventListener('click', () => {
+        // Lanzar confeti espectacular
+        window.triggerConfetti(4);
+        // Mensaje de amor y aceptación
+        setResponseMessage("💗 ¡XIOOO! 💗 Me haces la persona más feliz del mundo. Te prometo cuidarte, reír contigo y darlo todo por ti. 🌟 Eres mi sí para siempre. 🌟", true);
+        // Cambiar texto de los botones para celebrar
+        btnYes.disabled = true;
+        btnNo.disabled = true;
+        btnYes.style.opacity = "0.8";
+        btnNo.style.opacity = "0.6";
+        btnYes.style.transform = "scale(1.02)";
+        // efecto extra en carta
+        const card = document.querySelector('.card');
+        card.style.animation = 'none';
+        card.offsetHeight;
+        card.style.animation = 'fadeSlideUp 0.5s ease';
+        // Mostrar mensaje extra romántico
+        setTimeout(() => {
+            setResponseMessage("💘 ¡Gracias, hermosa Xio! 💘 Ahora eres mi novia y comienza nuestra historia más bonita. Te quiero mucho. 💑", true);
+        }, 3000);
+        setTimeout(() => {
+            // mantenemos mensaje final bonito
+            if (btnYes.disabled) {
+                setResponseMessage("✨ Te amo, Xio. Eres el mejor regalo. ✨", true);
+            }
+        }, 6000);
+    });
+
+    // Evento para el botón NO con ingenio y dulzura (Nunca será un rechazo cruel)
+    btnNo.addEventListener('click', () => {
+        noClickCount++;
+        // reiniciar contador si pasa el tiempo sin nuevos clics
+        if (noTimeout) clearTimeout(noTimeout);
+        noTimeout = setTimeout(() => {
+            noClickCount = 0;
+        }, 2000);
+        
+        // mensajes progresivos y siempre alentadores
+        if (noClickCount === 1) {
+            setResponseMessage("🌹 ¿Segura? 🌹 Tal vez solo fue un pequeño error de dedo... ¿Le damos otra oportunidad al corazón?", false);
+            // animación sutil en botón No para que no sea agresivo
+            btnNo.style.transform = "scale(0.98)";
+            setTimeout(() => { btnNo.style.transform = ""; }, 200);
+        } 
+        else if (noClickCount === 2) {
+            setResponseMessage("💌 Xio, vamos... tu sonrisa dice lo contrario.💌 Dame una señal, sé que entre tú y yo hay algo especial.", false);
+            // hacer un pequeño latido en la pregunta
+            const questionDiv = document.querySelector('.question');
+            questionDiv.style.animation = 'none';
+            questionDiv.offsetHeight;
+            questionDiv.style.animation = 'gentlePulse 0.5s ease';
+            setTimeout(() => {
+                questionDiv.style.animation = 'gentlePulse 2s infinite';
+            }, 500);
+        }
+        else if (noClickCount === 3) {
+            setResponseMessage("🌸 ¿Y si lo piensas otra vez? Te invito a un helado virtual y te cuento chistes malos 💖 ¡Di que sí!", false);
+            // cambiamos temporalmente texto del botón No por diversión?
+            const originalText = btnNo.innerHTML;
+            btnNo.innerHTML = "¿Sí? ";
+            setTimeout(() => {
+                btnNo.innerHTML = originalText;
+            }, 1200);
+        }
+        else if (noClickCount >= 4) {
+            setResponseMessage("💞 No puedo aceptar un no, porque mi corazón ya te pertenece. 💞 Mejor volvamos a empezar... ¿Puedo ser tu novio, preciosa Xio?", false);
+            // Hacemos un efecto de rebote en toda la carta
+            const cardDiv = document.querySelector('.card');
+            cardDiv.style.transform = "scale(1.01)";
+            setTimeout(() => { cardDiv.style.transform = ""; }, 300);
+            // reiniciamos contador después de este mensaje para no ser repetitivos, pero dejamos dulzura
+            noClickCount = 0;
+            if (noTimeout) clearTimeout(noTimeout);
+            // mini confeti de cariño para suavizar
+            window.triggerConfetti(1);
+            setResponseMessage("💞 Amor, quiero estar contigo siempre. Dime que sí con una sonrisa. 💞", false);
+        }
+        
+        // efecto extra en botón no para mantener diversión
+        btnNo.style.transition = "0.1s";
+        setTimeout(() => { btnNo.style.transition = ""; }, 200);
+    });
+
+    // Efecto hover y animaciones táctiles para móvil (activo)
+    const allBtns = [btnYes, btnNo];
+    allBtns.forEach(btn => {
+        btn.addEventListener('touchstart', () => {
+            btn.style.transform = "scale(0.97)";
+        });
+        btn.addEventListener('touchend', () => {
+            btn.style.transform = "";
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = "";
+        });
+    });
+
+    // Pequeño efecto al cargar la carta: despliegue de corazones + mensaje
+    window.addEventListener('load', () => {
+        setResponseMessage("💖 Sio, lee esta carta con el corazón... 💖");
+        setTimeout(() => {
+            setResponseMessage("🌸 Tómate tu tiempo, aquí no hay prisas. 🌸");
+        }, 2800);
+        // generar algunas chispas
+        const initialConfetti = () => {
+            window.triggerConfetti(1.2);
+        };
+        setTimeout(initialConfetti, 500);
+        // añadir clase para que los botones tengan feedback visual
+        console.log("Carta lista para Sio 💌");
+    });
+
+    // Agregar emojis dinámicos en la carta (detalle extra)
+    const footer = document.querySelector('.card-footer');
+    if (footer) {
+        const heartsSpan = document.createElement('span');
+        heartsSpan.innerHTML = '<span class="heart-icon">❤️</span> <span class="heart-icon">💖</span> <span class="heart-icon">💗</span>';
+        heartsSpan.style.marginLeft = "6px";
+        footer.appendChild(heartsSpan);
+    }
+    
+    // Prevenir doble envío o múltiples confetis excesivos
+    let yesClicked = false;
+    const originalYesHandler = btnYes.onclick;
+    btnYes.addEventListener('click', () => {
+        if (yesClicked) return;
+        yesClicked = true;
+        setTimeout(() => { yesClicked = false; }, 2000);
+    });
+</script>
+</body>
+</html>
